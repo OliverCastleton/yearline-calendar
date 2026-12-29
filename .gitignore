@@ -1,0 +1,16 @@
+# your own calendars never belong in the repo
+calendar*.json
+!calendar.schema.json
+yearline-*.json
+
+.env
+.env.*
+node_modules/
+*.log
+*.db
+*.sqlite*
+.playwright-mcp/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yearline</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='13' width='28' height='6' rx='3' fill='%23e8590c'/%3E%3Ccircle cx='9' cy='16' r='6' fill='%233b5bdb'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Year<span>line</span></h1>
+    <div class="years">
+      <button id="prevYear" aria-label="Previous year">‹</button>
+      <button id="thisYear" title="Back to this year"></button>
+      <button id="nextYear" aria-label="Next year">›</button>
+    </div>
+    <button id="newEvent" class="primary">+ Event</button>
+    <button id="yearNote">Year note</button>
+    <span class="spacer"></span>
+    <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
+    <button id="redo" title="Redo (Ctrl+Y)">Redo</button>
+    <button id="importBtn">Import</button>
+    <button id="exportBtn">Export JSON</button>
+    <button id="copyBtn" title="Copy the calendar to paste into an AI chat">Copy for AI</button>
+    <button id="linkBtn" title="Keep a JSON file on disk in sync, both ways">Link file</button>
+    <button id="printBtn">Print</button>
+    <button id="themeBtn" aria-label="Switch light or dark">◐</button>
+  </header>
+
+  <nav id="categories" aria-label="Categories"></nav>
+  <p id="banner" role="alert" hidden></p>
+  <p id="hint" hidden>Click a day to add an event, or drag across days for a longer one. <button id="exampleBtn">Load an example year</button></p>
+  <p id="noteLine" hidden></p>
+
+  <main><div id="calendar"></div></main>
+  <div id="toast" role="status" hidden></div>
+
+  <dialog id="editor">
+    <form method="dialog" id="editorForm">
+      <h2 id="editorHeading"></h2>
+      <label>Title <input id="fTitle" required maxlength="200" autocomplete="off"></label>
+      <div class="pair" id="dateFields">
+        <label>Start <input id="fStart" type="date"></label>
+        <label>End <input id="fEnd" type="date"></label>
+      </div>
+      <label id="monthField">Month <input id="fMonth" type="month"></label>
+      <div class="pair">
+        <label>Category <select id="fCategory"></select></label>
+        <label id="iconField">Icon <input id="fIcon" maxlength="8" placeholder="🚀" autocomplete="off"></label>
+      </div>
+      <label class="check" id="doneField"><input type="checkbox" id="fDone"> Done</label>
+      <label>Note <textarea id="fNote" rows="3"></textarea></label>
+      <div class="actions">
+        <button type="button" id="fDelete" class="danger">Delete</button>
+        <button type="button" id="fDuplicate">Duplicate</button>
+        <button type="button" id="fConvert"></button>
+        <span class="spacer"></span>
+        <button type="button" data-close>Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="catEditor">
+    <form method="dialog" id="catForm">
+      <h2 id="catHeading"></h2>
+      <label>Name <input id="cName" required maxlength="40" autocomplete="off"></label>
+      <label>Colour <input id="cColor" type="color"></label>
+      <div class="actions">
+        <button type="button" id="cDelete" class="danger">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" data-close>Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="noteEditor">
+    <form method="dialog" id="noteForm">
+      <h2 id="noteHeading"></h2>
+      <label>Theme, intentions, memories <textarea id="nText" rows="8"></textarea></label>
+      <div class="actions">
+        <span class="spacer"></span>
+        <button type="button" data-close>Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="importer">
+    <h2>Import</h2>
+    <label>Choose a JSON file <input id="iFile" type="file" accept=".json,application/json,.txt,.md"></label>
+    <label>or paste JSON here <textarea id="iText" rows="10" spellcheck="false"></textarea></label>
+    <ul id="iReport" aria-live="polite"></ul>
+    <div class="actions">
+      <button type="button" data-close>Cancel</button>
+      <span class="spacer"></span>
+      <button type="button" id="iMerge" title="Add new items, update items with the same id">Merge</button>
+      <button type="button" id="iReplace" class="primary" title="Swap the whole calendar for this one">Replace</button>
+    </div>
+  </dialog>
+
+  <dialog id="linker">
+    <h2>Link a JSON file</h2>
+    <p>Changes are saved to the file, and changes made to the file (by you or an AI) appear here.</p>
+    <div class="actions">
+      <button type="button" data-close>Cancel</button>
+      <span class="spacer"></span>
+      <button type="button" id="lNew">Create new file</button>
+      <button type="button" id="lOpen" class="primary">Open existing file</button>
+    </div>
+  </dialog>
+
+  <script src="model.js"></script>
+  <script src="example.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
